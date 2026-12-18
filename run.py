@@ -34,7 +34,7 @@ def solve():
     FILES.mkdir(exist_ok=True)
     for q in qs:
         tid = q["task_id"]
-        if tid in done:
+        if done.get(tid):
             continue
         prompt = q["question"]
         if q.get("file_name"):
@@ -49,7 +49,7 @@ def solve():
             done[tid] = clean(agent.run(prompt))
         except Exception as e:  # keep going; a failed question just scores 0
             print("FAILED", tid, e)
-            done[tid] = ""
+            continue
         OUT.write_text(json.dumps(done, indent=1))
         print(tid, "->", done[tid])
 

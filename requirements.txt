@@ -1,0 +1,7 @@
+smolagents[litellm]
+requests
+pandas
+openpyxl
+beautifulsoup4
+duckduckgo-search
+markdownify

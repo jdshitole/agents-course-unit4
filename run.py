@@ -24,7 +24,7 @@ def solve():
     from smolagents import CodeAgent, DuckDuckGoSearchTool, LiteLLMModel, VisitWebpageTool
 
     agent = CodeAgent(
-        tools=[DuckDuckGoSearchTool(), VisitWebpageTool()],
+        tools=[DuckDuckGoSearchTool(), VisitWebpageTool(max_output_length=8000)],
         model=LiteLLMModel(model_id=os.environ["MODEL_ID"]),
         additional_authorized_imports=["pandas", "numpy", "openpyxl", "requests", "bs4", "re", "json", "csv"],
         max_steps=12,

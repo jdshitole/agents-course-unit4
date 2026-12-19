@@ -25,7 +25,7 @@ def solve():
 
     agent = CodeAgent(
         tools=[DuckDuckGoSearchTool(), VisitWebpageTool(max_output_length=8000)],
-        model=LiteLLMModel(model_id=os.environ["MODEL_ID"]),
+        model=LiteLLMModel(model_id=os.environ["MODEL_ID"], max_tokens=4096),
         additional_authorized_imports=["pandas", "numpy", "openpyxl", "requests", "bs4", "re", "json", "csv"],
         max_steps=12,
     )
@@ -43,7 +43,7 @@ def solve():
             prompt += f"\n\nAttached file saved at: {p.resolve()}"
         prompt += (
             "\n\nReply with ONLY the final answer: no explanation, no 'FINAL ANSWER' prefix, "
-            "no units unless asked, no trailing period. Numbers without thousands separators."
+            "no units unless asked, no trailing period. Numbers without thousands separators. Think briefly, then put your code inside <code> and </code> tags."
         )
         try:
             done[tid] = clean(agent.run(prompt))

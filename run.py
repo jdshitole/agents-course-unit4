@@ -25,7 +25,7 @@ def solve():
 
     agent = CodeAgent(
         tools=[DuckDuckGoSearchTool(), VisitWebpageTool(max_output_length=8000)],
-        model=LiteLLMModel(model_id=os.environ["MODEL_ID"], max_tokens=4096),
+        model=LiteLLMModel(model_id=os.environ["MODEL_ID"], max_tokens=800),
         additional_authorized_imports=["pandas", "numpy", "openpyxl", "requests", "bs4", "re", "json", "csv"],
         max_steps=12,
     )
